@@ -120,5 +120,4 @@ if $("activity") == "running" | $("steps") | sum | if last
 
 And this is the result we were looking for!
 
-In the third tutorial, you will learn about one more cute feature of PipeScript: sub-pipelines.
-
+In [the third tutorial, you will learn about one more cute feature of PipeScript: sub-pipelines](Sub-Pipe).
