@@ -15,7 +15,7 @@ The data that PipeScript accepts consists of a stream of Datapoints, each of whi
 
 Data Conversion
 ----------------
-When importing data to ConnectorDB, or when the `pipes` executable attempts to convert your data, it is always converted into this format.
+When importing data to ConnectorDB, or when the `pipes` executable attempts to convert your data, it is always converted into the above format.
 
 For example, if you have a CSV file:
 
@@ -45,7 +45,7 @@ For the next few examples, we will use the following data:
 
 ```
 [{"t": 123, "d": 2},
-{"t": 124, "d": 1},
+{"t": 124, "d": "1"},
 {"t": 124, "d": 0.1},
 {"t": 124, "d": -50},
 {"t": 124, "d": "true"}]
@@ -78,7 +78,44 @@ Running the above PipeScript returns:
 
 PipeScript is a stream processing language. This means that your script is executed in order for every datapoint individually. Using the built-in `$` transform, which is the identity (ie, it always just returns the datapoint it gets), we can get our result in the data section of a new stream of datapoints.
 
-By itself, this isn't particularly useful. It becomes more useful if we use this to filter our data!
+Also notice that the boolean was automatically converted to a number. In PipeScript, `false==0` and `true==1`.
+
+Logic
+-------------
+
+Logic operations (and/or/not) are built into PipeScript. This allows you to use them as you would in python:
+
+```
+$ < 0 or not $ < 1
+```
+
+```
+[{"t": 123, "d": true},
+{"t": 124, "d": true},
+{"t": 124, "d": false},
+{"t": 124, "d": true},
+{"t": 124, "d": true}]
+```
+
+## Algebra
+
+ConnectorDB also supports basic algebra. In particular, `+-/*%^` are all built into the database, with `x^y` meaning `pow(x,y)`.
+
+```
+($+5)/2
+```
+
+gives:
+
+```
+[{"t": 123, "d": 3.5},
+{"t": 124, "d": 3},
+{"t": 124, "d": 2.55},
+{"t": 124, "d": -22.5},
+{"t": 124, "d": 3}]
+```
+
+By itself, being able to compare and add things to datapoints isn't particularly enlightening, but it becomes useful when used for filtering data:
 
 ## Filtering Data
 
@@ -86,10 +123,47 @@ By itself, this isn't particularly useful. It becomes more useful if we use this
 if $ >= 1
 ```
 
-In PipeScript, the `if` statement is really a filter. It permits only those datapoints to pass that have met the given condition:
+In PipeScript, the `if` statement is really a filter. It permits only those datapoints to pass that have met the given condition. When run on our original dataset above, we get:
 
 ```
 [{"t": 123, "d": 2},
 {"t": 124, "d": 1},
 {"t": 124, "d": "true"}]
 ```
+
+Another, probably more clear, way of writing this same transform is:
+```
+if($>=1)
+```
+Transforms can be called using both a bash-like syntax `function arg1 arg2 arg3`, and a standard function-call syntax: `function(arg1,arg2,arg3)`. You can even put entire pipelines into arguments of a transform (more on that later).
+
+Using Transforms
+=======================
+
+PipeScript has many built-in transform functions. A list of the ones available in the most recent version of ConnectorDB is available [here](https://connectordb.com/www/docs/transforms.html).
+
+To get you started, here are a couple particularly useful scripts that don't require knowledge of pipelines:
+
+```
+if last 
+```
+Only returns the last datapoint
+
+```
+[{"t": 124, "d": "true"}]
+```
+
+```
+sum
+```
+
+```
+[{"t": 123, "d": 2},
+{"t": 124, "d": 3},
+{"t": 124, "d": 3.1},
+{"t": 124, "d": -46.9},
+{"t": 124, "d": -45.9}]
+```
+
+
+While already pretty useful, the real power of PipeScript comes from combining the transforms into pipelines, as we will do in the next tutorial.
