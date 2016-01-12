@@ -99,7 +99,7 @@ $ < 0 or not $ < 1
 
 ## Algebra
 
-ConnectorDB also supports basic algebra. In particular, `+-/*%^` are all built into the database, with `x^y` meaning `pow(x,y)`.
+PipeScript also supports basic algebra. In particular, `+-/*%^` are all built into the language, with `x^y` meaning `pow(x,y)`.
 
 ```
 ($+5)/2
