@@ -114,7 +114,9 @@ which would return
 		"Tuesday": ...,
 		"Wednesday": ...,
 		"Thursday": ...,
-		"Friday": ...
+		"Friday": ...,
+		"Saturday": ...,
+		"Sunday": ...
 	}
 }]
 ```
