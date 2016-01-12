@@ -72,7 +72,7 @@ func (myiter *MyDatapointIterator) Next() (*pipescript.Datapoint,error) {
 	return dp
 }
 
-func RunPipescrtip() error {
+func RunPipescript() error {
 
 	// The Parse method will generate your script
 	s,err := pipescript.Parse("if $ < 5 | sum")
