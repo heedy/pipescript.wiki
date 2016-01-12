@@ -87,12 +87,13 @@ func RunPipescript() error {
 		0,
 	})
 
-	var dp *Datapoint
+	var dp *pipescript.Datapoint
 	for dp!=nil && err==nil {
 		dp,err := s.Next()
 
 		fmt.Printf("The Resulting data is: %v", dp)
 	}
+        return err
 }
 
 ```
