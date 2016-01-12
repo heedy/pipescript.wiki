@@ -166,4 +166,4 @@ sum
 ```
 
 
-While already pretty useful, the real power of PipeScript comes from combining the transforms into pipelines, as we will do in the next tutorial.
+While already pretty useful, the real power of PipeScript comes from combining the transforms into pipelines, as we will do in the [next tutorial](https://github.com/connectordb/pipescript/wiki/Pipeline).
