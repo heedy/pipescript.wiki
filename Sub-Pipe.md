@@ -25,9 +25,9 @@ In order for the parent to always get SOME result in its argument, sub-pipelines
 
 # But not always!
 
-When transforms are being set up, they get considerable power over what to do with their arguments. This is exploited to create the `split` transform.
+When transforms are being set up, they get considerable power over what to do with their arguments. This is exploited to create the `reduce` transform.
 
-The `split` transform actually takes control of its second argument, such that it can allow splitting a pipeline by a given condition.
+The `reduce` transform actually takes control of its second argument, such that it can allow splitting a pipeline by a given condition.
 
 Let's see an example:
 
@@ -69,10 +69,10 @@ Remember that the code was:
 if $("activity") == "running" | $("steps") | sum | if last
 ```
 
-With the split function, we can do the following:
+With the reduce function, we can do the following:
 
 ```
-split $("activity") { $("steps") | sum } | if last
+reduce $("activity") { $("steps") | sum } | if last
 ```
 which will return:
 ```json
@@ -87,8 +87,8 @@ which will return:
 
 Note that here we used `{ }`. In PipeScript, parentheses/brackets mean the same thing. We could equally well have written any of the following:
 ```
-split( $("activity") , $("steps"):sum ) | if last
-split $("activity")  $("steps"):sum  | if last
+reduce( $("activity") , $("steps"):sum ) | if last
+reduce $("activity")  $("steps"):sum  | if last
 ```
 
 I chose to use {} to make it clear that the pipeline within was actually being used in a different way, and I suggest that you use the same notation to avoid confusion.
@@ -101,7 +101,7 @@ The split function is particularly useful for aggregation over time. PipeScript 
 To get the results of a pipeline per weekday:
 
 ```
-split weekday { ... } | if last
+reduce weekday { ... } | if last
 ```
 
 which would return
